@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=Dancing+Script:wght@500&family=Playfair+Display:wght@700;800&family=Anton&family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button class="rope-btn" id="ropeBtn" type="button" aria-label="Pull cord to switch between light and dark mode" aria-pressed="false" title="Pull to switch theme">
+  <svg width="84" height="172" viewBox="-42 0 84 172" aria-hidden="true">
+    <path class="rope-mount" d="M-8 0 H8 A4 4 0 0 1 4 4 H-4 A4 4 0 0 1 -8 0 Z"/>
+    <path class="rope-cord" id="ropePath" d="M 0 3 Q 0 36 0 70"/>
+    <g id="ropeKnob" transform="translate(0, 70)">
+      <rect class="rope-knot" x="-3" y="-1" width="6" height="5" rx="2"/>
+      <!-- Sun (Light Mode) -->
+      <g class="pendant-sun">
+        <g stroke="#d97706" stroke-width="2" stroke-linecap="round">
+          <line x1="0" y1="1" x2="0" y2="5"/>
+          <line x1="0" y1="29" x2="0" y2="33"/>
+          <line x1="-16" y1="17" x2="-12" y2="17"/>
+          <line x1="12" y1="17" x2="16" y2="17"/>
+          <line x1="-11.3" y1="5.7" x2="-8.5" y2="8.5"/>
+          <line x1="8.5" y1="25.5" x2="11.3" y2="28.3"/>
+          <line x1="11.3" y1="5.7" x2="8.5" y2="8.5"/>
+          <line x1="-8.5" y1="25.5" x2="-11.3" y2="28.3"/>
+        </g>
+        <circle cx="0" cy="17" r="9" fill="#f59e0b" stroke="#b45309" stroke-width="1.4"/>
+      </g>
+      <!-- Moon (Dark Mode) -->
+      <g class="pendant-moon">
+        <circle cx="0" cy="17" r="13" fill="#1e1c1a" stroke="#f0473a" stroke-width="1.4"/>
+        <path d="M 2 9.5 A 7.5 7.5 0 1 0 7.2 21 A 5.8 5.8 0 1 1 2 9.5 Z" fill="#f5e6cc"/>
+        <circle cx="6.2" cy="12.2" r="1.1" fill="#f5e6cc"/>
+      </g>
+    </g>
+  </svg>
+</button>
+<div id="themeWipe" aria-hidden="true"></div>
+<div id="burstLayer" aria-hidden="true"><canvas id="burstCanvas" aria-hidden="true"></canvas><svg id="sunnyShip" viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="sailGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#f5efe2"/><stop offset="100%" stop-color="#d6cbb8"/></linearGradient><linearGradient id="hullGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e03131"/><stop offset="55%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#6b1111"/></linearGradient><radialGradient id="lionGrad" cx="35%" cy="32%" r="68%"><stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></radialGradient></defs><rect x="16" y="105" width="18" height="14" rx="3.5" fill="#292524" stroke="#0c0a09" stroke-width="2"/><ellipse cx="18" cy="112" rx="3.5" ry="6" fill="#38bdf8" opacity=".85"/><rect x="66" y="34" width="6" height="68" rx="2" fill="#6b3e1b"/><path d="M70 40 C98 48, 104 74, 70 86 C80 70, 80 54, 70 40 Z" fill="url(#sailGrad)" stroke="#991b1b" stroke-width="1.8"/><rect x="114" y="16" width="7" height="86" rx="2.5" fill="#6b3e1b"/><path d="M119 24 C164 36, 170 78, 118 92 C134 70, 135 44, 119 24 Z" fill="url(#sailGrad)" stroke="#991b1b" stroke-width="2"/><circle cx="139" cy="58" r="7" fill="url(#lionGrad)" stroke="#991b1b" stroke-width="1.6"/><line x1="128" y1="60" x2="150" y2="60" stroke="#991b1b" stroke-width="2.2" stroke-linecap="round"/><rect x="108" y="13" width="19" height="7" rx="2" fill="#b91c1c"/><path d="M117 13 L117 3 L135 7 L117 11 Z" fill="#141312"/><path d="M40 96 Q110 90 172 96 L168 104 L44 104 Z" fill="#2f7d3a"/><path d="M30 98 L178 98 C176 125, 152 140, 106 140 C58 140, 36 125, 30 98 Z" fill="url(#hullGrad)" stroke="#1c1917" stroke-width="2.2"/><path d="M36 108 L174 108 C172 117, 164 123, 150 126 L56 126 C44 123, 38 117, 36 108 Z" fill="#f8f4ea"/><circle cx="72" cy="117" r="4.5" fill="url(#lionGrad)" stroke="#1c1917" stroke-width="1.4"/><circle cx="104" cy="117" r="4.5" fill="url(#lionGrad)" stroke="#1c1917" stroke-width="1.4"/><circle cx="136" cy="117" r="4.5" fill="url(#lionGrad)" stroke="#1c1917" stroke-width="1.4"/><g transform="translate(184,104)"><g fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"><circle cx="0" cy="-19" r="5.2"/><circle cx="13.5" cy="-13.5" r="5.2"/><circle cx="19" cy="0" r="5.2"/><circle cx="13.5" cy="13.5" r="5.2"/><circle cx="0" cy="19" r="5.2"/><circle cx="-13.5" cy="13.5" r="5.2"/><circle cx="-19" cy="0" r="5.2"/><circle cx="-13.5" cy="-13.5" r="5.2"/></g><circle cx="0" cy="0" r="14.2" fill="url(#lionGrad)" stroke="#1c1917" stroke-width="2"/><circle cx="-4.5" cy="-3" r="2.2" fill="#141312"/><circle cx="4.5" cy="-3" r="2.2" fill="#141312"/><ellipse cx="0" cy="3" rx="4.5" ry="3" fill="#faf6ee"/><circle cx="0" cy="1.8" r="1.7" fill="#141312"/></g></svg></div>
+<div id="intro"><i class="bar t"></i><i class="bar b"></i><i class="flare" id="flare"></i><div id="stage"><span class="w" id="a"></span><span class="w" id="b"></span></div><audio id="quoteAudio" preload="auto" src="assets/audio.mp3"></audio>
+<div id="quoteStage" aria-live="polite"><div id="quote3dWrap" aria-hidden="true"><img id="quoteBgImg" src="assets/image.jpg" alt="" decoding="async"><div id="quoteDarkVeil"></div><div id="quoteLightBloom"></div><div id="quoteVignette"></div><div id="quoteEmbers"><span class="q-ember" style="left:12%;width:6px;height:6px;--dur:3.4s;--del:.1s;--dx:42px"></span><span class="q-ember" style="left:24%;width:4px;height:4px;--dur:2.9s;--del:.6s;--dx:-26px"></span><span class="q-ember" style="left:38%;width:7px;height:7px;--dur:3.8s;--del:.3s;--dx:54px"></span><span class="q-ember" style="left:52%;width:5px;height:5px;--dur:3.1s;--del:.9s;--dx:-34px"></span><span class="q-ember" style="left:66%;width:6px;height:6px;--dur:3.5s;--del:.2s;--dx:48px"></span><span class="q-ember" style="left:78%;width:5px;height:5px;--dur:2.8s;--del:.7s;--dx:-22px"></span><span class="q-ember" style="left:88%;width:7px;height:7px;--dur:3.7s;--del:.4s;--dx:32px"></span><span class="q-ember" style="left:18%;width:4px;height:4px;--dur:3.2s;--del:1.1s;--dx:28px"></span><span class="q-ember" style="left:72%;width:4px;height:4px;--dur:3.0s;--del:1.2s;--dx:-38px"></span></div></div><div class="q-box"><blockquote class="q-lines" id="qLines"></blockquote><p class="q-author" id="qAuthor">— MONKEY.D.LUFFY</p></div><button id="quoteSkip" type="button">Skip →</button></div><button id="start" type="button">Start</button></div>
+
+<div class="site" id="site">
+  <!-- Realistic Wooden & Brass Ship's Wheel rotating on the left edge -->
+  <div class="sunny-helm" aria-hidden="true">
+    <svg viewBox="-130 -130 260 260" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Rich carved teak/mahogany wood gradients -->
+        <radialGradient id="woodRimGrad" cx="38%" cy="32%" r="72%">
+          <stop offset="0%" stop-color="#c68642"/>
+          <stop offset="35%" stop-color="#8d5524"/>
+          <stop offset="72%" stop-color="#5c3317"/>
+          <stop offset="100%" stop-color="#3b1e0a"/>
+        </radialGradient>
+        <linearGradient id="spokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#3d200b"/>
+          <stop offset="28%" stop-color="#9e6231"/>
+          <stop offset="52%" stop-color="#d29659"/>
+          <stop offset="78%" stop-color="#6e3e1b"/>
+          <stop offset="100%" stop-color="#2c1506"/>
+        </linearGradient>
+        <radialGradient id="brassGrad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fef3c7"/>
+          <stop offset="30%" stop-color="#eab308"/>
+          <stop offset="70%" stop-color="#a16207"/>
+          <stop offset="100%" stop-color="#5c3605"/>
+        </radialGradient>
+        <radialGradient id="hubWoodGrad" cx="36%" cy="32%" r="68%">
+          <stop offset="0%" stop-color="#b9773a"/>
+          <stop offset="55%" stop-color="#6b3b18"/>
+          <stop offset="100%" stop-color="#2f1607"/>
+        </radialGradient>
+        <!-- Single realistic lathe-turned spoke + handle reused 8x -->
+        <g id="helmSpoke">
+          <!-- Inner spoke shaft (hub to rim) -->
+          <path d="M -5.2 -24 L -4.2 -72 L 4.2 -72 L 5.2 -24 Z" fill="url(#spokeGrad)" stroke="#2b1406" stroke-width="0.9"/>
+          <!-- Brass collar at rim junction -->
+          <rect x="-5.4" y="-87" width="10.8" height="4.5" rx="1.2" fill="url(#brassGrad)" stroke="#4a2b04" stroke-width="0.7"/>
+          <!-- Lathe-turned wooden handle extending outside rim -->
+          <path d="M -4.2 -87 C -6.4 -94, -6.8 -104, -4.6 -112 C -5.8 -114, -5.8 -118, -3.6 -120 C -1.8 -122, 1.8 -122, 3.6 -120 C 5.8 -118, 5.8 -114, 4.6 -112 C 6.8 -104, 6.4 -94, 4.2 -87 Z" fill="url(#spokeGrad)" stroke="#2a1305" stroke-width="0.9"/>
+          <!-- Specular wood highlight along handle -->
+          <path d="M -1.2 -89 C -2.2 -96, -2.2 -105, -1.0 -116" fill="none" stroke="rgba(255,236,204,0.38)" stroke-width="1.4" stroke-linecap="round"/>
+          <!-- Brass pommel tip -->
+          <circle cx="0" cy="-119.5" r="2.6" fill="url(#brassGrad)"/>
+        </g>
+      </defs>
+
+      <!-- 8 Radial Turned Spokes & Handles -->
+      <use href="#helmSpoke" transform="rotate(0)"/>
+      <use href="#helmSpoke" transform="rotate(45)"/>
+      <use href="#helmSpoke" transform="rotate(90)"/>
+      <use href="#helmSpoke" transform="rotate(135)"/>
+      <use href="#helmSpoke" transform="rotate(180)"/>
+      <use href="#helmSpoke" transform="rotate(225)"/>
+      <use href="#helmSpoke" transform="rotate(270)"/>
+      <use href="#helmSpoke" transform="rotate(315)"/>
+
+      <!-- Outer Carved Wooden Wheel Rim (Beveled 3D Rings) -->
+      <circle cx="0" cy="0" r="78" fill="none" stroke="#2d1607" stroke-width="18.5"/>
+      <circle cx="0" cy="0" r="78" fill="none" stroke="url(#woodRimGrad)" stroke-width="16"/>
+      <!-- Subtle wood-grain bevel highlight & inner shadow -->
+      <circle cx="0" cy="0" r="83.5" fill="none" stroke="rgba(255,226,184,0.28)" stroke-width="1.6"/>
+      <circle cx="0" cy="0" r="72.5" fill="none" stroke="rgba(20,8,2,0.52)" stroke-width="2"/>
+      <!-- Inlaid Brass Ring & Rivets -->
+      <circle cx="0" cy="0" r="78" fill="none" stroke="url(#brassGrad)" stroke-width="2.2" stroke-dasharray="14 16.6"/>
+      <!-- 8 Brass Rim Rivets at Spoke Joints -->
+      <g fill="url(#brassGrad)" stroke="#3d2204" stroke-width="0.7">
+        <circle cx="0" cy="-78" r="2.6"/><circle cx="55.15" cy="-55.15" r="2.6"/>
+        <circle cx="78" cy="0" r="2.6"/><circle cx="55.15" cy="55.15" r="2.6"/>
+        <circle cx="0" cy="78" r="2.6"/><circle cx="-55.15" cy="55.15" r="2.6"/>
+        <circle cx="-78" cy="0" r="2.6"/><circle cx="-55.15" cy="-55.15" r="2.6"/>
+      </g>
+
+      <!-- Carved Wooden Center Hub & Brushed Brass Cap -->
+      <circle cx="0" cy="0" r="27" fill="url(#hubWoodGrad)" stroke="#261105" stroke-width="2"/>
+      <circle cx="0" cy="0" r="22.5" fill="none" stroke="rgba(255,226,184,0.24)" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="16.5" fill="url(#brassGrad)" stroke="#4a2b04" stroke-width="1.4"/>
+      <!-- 6 Recessed Brass Hub Bolts -->
+      <g fill="#5c3605">
+        <circle cx="0" cy="-11.5" r="1.5"/><circle cx="10" cy="-5.75" r="1.5"/>
+        <circle cx="10" cy="5.75" r="1.5"/><circle cx="0" cy="11.5" r="1.5"/>
+        <circle cx="-10" cy="5.75" r="1.5"/><circle cx="-10" cy="-5.75" r="1.5"/>
+      </g>
+      <!-- Center Axle Nut -->
+      <circle cx="0" cy="0" r="6.5" fill="#422006" stroke="#fde68a" stroke-width="1.2"/>
+      <circle cx="-1.5" cy="-1.5" r="2.2" fill="rgba(255,248,220,0.45)"/>
+    </svg>
+  </div>
+
+  
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-center">
+        <div class="hero-avatar-wrap">
+          <div class="hero-avatar">
+            <img id="heroPhoto" class="hero-photo" alt="Profile photo">
+            <div id="heroPhotoPlaceholder" class="hero-placeholder" aria-label="Error 404 profile photo placeholder">
+              <svg class="hero-watermark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="100" cy="78" r="30" fill="var(--welcome-ink)" opacity="0.14"/>
+                <path d="M44 184 C48 140, 72 124, 100 124 C128 124, 152 140, 156 184 Z" fill="var(--welcome-ink)" opacity="0.14"/>
+              </svg>
+              <span id="heroErrText" class="hero-err">ERROR 404</span>
+            </div>
+          </div>
+        </div>
+        <h1 id="heroName" class="hero-name" aria-label="Vachan Kumar"></h1>
+        <span class="hero-name-line" aria-hidden="true"></span>
+        <p id="heroSub" class="hero-sub">I'm a Final-Year AI/ML Student — I have one simple goal: building intelligence that solves real human problems which are worth solving.</p>
+        <p id="heroMotto" class="hero-motto">Still learning. Always building. Ready for the next big challenges.</p>
+      </div>
+      <a id="heroGithub" class="hero-github" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </section>
+
+
+  </main>
+
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
